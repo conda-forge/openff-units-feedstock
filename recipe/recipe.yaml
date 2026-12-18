@@ -3,7 +3,7 @@ schema_version: 1
 context:
   org: openforcefield
   name: openff-units
-  version: "0.4.0"
+  version: "0.5.0"
 
 package:
   name: ${{ name|lower }}
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://github.com/${{ org }}/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 8df8ec4307769bc6473b87c0641a8eafb56eef4ff87cc10ba05eb6de362c26a6
+  sha256: c20d14456800840c1d781dbf5e0dc733297d162b326bfc64586820e37ff19ab0
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: SETUPTOOLS_SCM_PRETEND_VERSION=${{ version }} ${{ PYTHON }} -m pip install . -vv --no-deps
 
@@ -25,9 +25,9 @@ requirements:
     - setuptools_scm
     - pip
   run:
-    - python >=${{ python_min }},<3.15.0a0
+    - python >=${{ python_min }},<3.16.0a0
     - numpy
-    - pint >=0.24.0,<0.26
+    - pint >=0.25.0,<0.27
     - openff-utilities
   run_constraints:
     - openmm >7.6
